@@ -86,8 +86,8 @@ type ClientType = 'new' | 'repeat';
 export default function BookingPage() {
   const router = useRouter();
   // Booking flow state
-  const [showServiceTypeModal, setShowServiceTypeModal] = useState(true);
-  const [showLocationModal, setShowLocationModal] = useState(false);
+  const [showServiceTypeModal, setShowServiceTypeModal] = useState(false);
+  const [showLocationModal, setShowLocationModal] = useState(true);
   const [showNailTechModal, setShowNailTechModal] = useState(false);
   const [showClientTypeModal, setShowClientTypeModal] = useState(false);
   const [serviceChangeMode, setServiceChangeMode] = useState(false);
@@ -682,7 +682,7 @@ export default function BookingPage() {
       setSelectedService(null);
       setChosenTreatments([]);
       setServiceLabel('');
-      setShowServiceTypeModal(true);
+      setShowLocationModal(true);
       
       setLatestBookingCode(
         data.partnerBooking?.bookingCode
@@ -960,7 +960,7 @@ export default function BookingPage() {
         </motion.div>
       </section>
 
-      {/* Service first */}
+      {/* Location first, then service */}
       <ServiceTypeSelectionModal
         isOpen={showServiceTypeModal}
         serviceLocation={serviceLocation}
@@ -976,11 +976,7 @@ export default function BookingPage() {
           setSelectedSlot(null);
           setLinkedSlots([]);
           setServiceMessage(null);
-          if (serviceLocation) {
-            setShowNailTechModal(true);
-          } else {
-            setShowLocationModal(true);
-          }
+          setShowNailTechModal(true);
         }}
         onBack={() => {
           if (serviceChangeMode) {
@@ -989,7 +985,7 @@ export default function BookingPage() {
             return;
           }
           setShowServiceTypeModal(false);
-          router.push('/');
+          setShowLocationModal(true);
         }}
       />
 
@@ -999,6 +995,10 @@ export default function BookingPage() {
           const locationChanged = serviceLocation !== location;
           setServiceLocation(location);
           setShowLocationModal(false);
+          if (!selectedService) {
+            setShowServiceTypeModal(true);
+            return;
+          }
           if (locationChanged) {
             setSelectedNailTechId(null);
             setSelectedSecondaryNailTechId(null);
@@ -1015,7 +1015,11 @@ export default function BookingPage() {
         onBack={() => {
           setShowLocationModal(false);
           if (selectedNailTechId) return;
-          setShowServiceTypeModal(true);
+          if (selectedService) {
+            setShowServiceTypeModal(true);
+            return;
+          }
+          router.push('/');
         }}
       />
 
@@ -1046,7 +1050,7 @@ export default function BookingPage() {
           }}
           onBack={() => {
             setShowNailTechModal(false);
-            setShowLocationModal(true);
+            setShowServiceTypeModal(true);
           }}
         />
       ) : (
@@ -1065,7 +1069,7 @@ export default function BookingPage() {
           }}
           onBack={() => {
             setShowNailTechModal(false);
-            setShowLocationModal(true);
+            setShowServiceTypeModal(true);
           }}
         />
       )}

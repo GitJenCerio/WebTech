@@ -5,6 +5,7 @@ import { IoClose } from 'react-icons/io5';
 import { OverlayModal } from '@/components/ui/OverlayModal';
 import { OptionCard, OptionCardTitle, OptionCardDescription, OptionCardBadge } from '@/components/ui/OptionCard';
 import { Button } from '@/components/ui/Button';
+import { formatPeso, MANI_PEDI_EXPRESS_FEE } from '@/lib/constants/policy';
 import {
   BOOKING_PACKAGES,
   NAIL_TREATMENTS,
@@ -99,7 +100,7 @@ export default function ServiceTypeSelectionModal({
       }
     >
       <div className="brand-modal-scroll brand-modal-body">
-        <p className="brand-eyebrow mb-1 pr-9">Step 1 of 3</p>
+        <p className="brand-eyebrow mb-1 pr-9">Step 2 of 3</p>
         <h3 className="font-heading text-xl sm:text-2xl mb-2 text-[#1c1917] pr-9">
           {step === 'package' ? 'What Service?' : selectedPackage?.label}
         </h3>
@@ -107,7 +108,9 @@ export default function ServiceTypeSelectionModal({
         <p className="text-sm text-[#78716c] mb-4 leading-relaxed">
           {step === 'package'
             ? 'Select the service you’d like to book — we’ll show only the dates available for it. Booking for more than one client? Please submit a separate booking for each person.'
-            : 'Choose the manicure service and the pedicure service for this booking.'}
+            : selectedPackage?.kind === 'express'
+              ? `Choose the manicure and pedicure for this booking. An additional ${formatPeso(MANI_PEDI_EXPRESS_FEE)} express fee applies.`
+              : 'Choose the manicure service and the pedicure service for this booking.'}
         </p>
 
         {step === 'package' ? (
@@ -134,6 +137,15 @@ export default function ServiceTypeSelectionModal({
                   }
                 >
                   <OptionCardTitle>{pkg.label}</OptionCardTitle>
+                  {pkg.kind === 'express' ? (
+                    <p
+                      className={`col-start-1 row-start-2 mt-1 text-[10px] uppercase tracking-[0.16em] ${
+                        selected ? 'text-[#fffcfa]/80' : 'text-[#3d342c]'
+                      }`}
+                    >
+                      +{formatPeso(MANI_PEDI_EXPRESS_FEE)} express fee
+                    </p>
+                  ) : null}
                   {subtitle ? (
                     <OptionCardDescription selected={selected}>{subtitle}</OptionCardDescription>
                   ) : null}

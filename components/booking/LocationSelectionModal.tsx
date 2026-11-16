@@ -46,7 +46,7 @@ export default function LocationSelectionModal({
       }
     >
       <div className="brand-modal-scroll brand-modal-body">
-        <p className="brand-eyebrow mb-1 pr-9">Step 2 of 3</p>
+        <p className="brand-eyebrow mb-1 pr-9">Step 1 of 3</p>
         <h3 className="font-heading text-xl sm:text-2xl mb-2 text-[#1c1917] pr-9">
           {step === 'location' ? 'Where would you like the service?' : 'Home Service Areas & Fees'}
         </h3>
