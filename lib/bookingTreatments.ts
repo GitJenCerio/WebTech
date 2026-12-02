@@ -28,6 +28,7 @@ export interface PediTreatmentOption {
   label: string;
   price: number;
   exactPrice: boolean;
+  priceLabel?: string;
 }
 
 export interface BookingPackageOption {
@@ -39,6 +40,7 @@ export interface BookingPackageOption {
   description: string;
   price: number;
   exactPrice: boolean;
+  priceLabel?: string;
   slots: number;
 }
 
@@ -82,6 +84,13 @@ export const PEDI_TREATMENTS: PediTreatmentOption[] = [
     price: 1500,
     exactPrice: true,
   },
+  {
+    id: 'pedi-nail-reconstruction',
+    label: 'Toenails Reconstruction',
+    price: 0,
+    exactPrice: false,
+    priceLabel: 'Price confirmed after assessment',
+  },
 ];
 
 const SINGLE_SLOT_DESCRIPTION = 'One slot at the studio (two slots for home service).';
@@ -109,6 +118,7 @@ export const BOOKING_PACKAGES: BookingPackageOption[] = [
     description: SINGLE_SLOT_DESCRIPTION,
     price: treatment.price,
     exactPrice: treatment.exactPrice,
+    priceLabel: treatment.priceLabel,
     slots: 1,
   })),
   {

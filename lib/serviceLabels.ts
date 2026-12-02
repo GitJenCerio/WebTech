@@ -9,7 +9,7 @@ export const CHOSEN_SERVICE_LABELS: Record<string, string> = {
   'pedi-cleaning': 'Russian Pedicure (Cleaning only)',
   'pedi-without-extensions': 'BIAB/Gel/Hardgel Overlay (Pedi)',
   'pedi-with-extensions': 'BIAB/Gel/Hardgel Overlay (With Extensions, Pedi)',
-  'pedi-nail-reconstruction': 'Nail Reconstruction (Pedi)',
+  'pedi-nail-reconstruction': 'Toenails Reconstruction',
   'minimal-design': '+ Minimal Design',
   'intricate-design': '+ Intricate Design',
 };

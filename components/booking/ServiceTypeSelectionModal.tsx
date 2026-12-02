@@ -132,7 +132,7 @@ export default function ServiceTypeSelectionModal({
                   onClick={() => setPackageId(pkg.id)}
                   right={
                     <OptionCardBadge selected={selected}>
-                      {formatStartsAtPrice(pkg.price, pkg.exactPrice)}
+                      {pkg.priceLabel ?? formatStartsAtPrice(pkg.price, pkg.exactPrice)}
                     </OptionCardBadge>
                   }
                 >
@@ -186,7 +186,7 @@ export default function ServiceTypeSelectionModal({
                       onClick={() => setPediTreatment(treatment.id)}
                       right={
                         <OptionCardBadge selected={selected}>
-                          {formatStartsAtPrice(treatment.price, treatment.exactPrice)}
+                          {treatment.priceLabel ?? formatStartsAtPrice(treatment.price, treatment.exactPrice)}
                         </OptionCardBadge>
                       }
                     >
