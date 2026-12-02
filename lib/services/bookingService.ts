@@ -417,10 +417,7 @@ export async function createBooking(input: CreateBookingInput): Promise<IBooking
     throw new Error('Valid deposit required amount is required');
   }
 
-  input.pricing.depositRequired = resolveReservationDeposit(
-    input.slotIds.length,
-    input.pricing.depositRequired
-  );
+  input.pricing.depositRequired = resolveReservationDeposit(input.slotIds.length);
 
   // Validate customer exists
   const customer = await Customer.findById(input.customerId);
