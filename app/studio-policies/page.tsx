@@ -36,7 +36,7 @@ export default function StudioPoliciesPage() {
 
       <h2 className="text-xl font-semibold mt-8 mb-3">Booking & Deposit Rules</h2>
       <p className="mb-4">
-        All appointments must be secured with a <strong>PHP 500 non-refundable deposit per slot</strong> upon booking.
+        All appointments must be secured with a <strong>PHP 1,000 non-refundable deposit per service</strong> upon booking.
         Your slot is not confirmed until the deposit has been received and acknowledged.
       </p>
       <p className="mb-4">
@@ -105,7 +105,7 @@ export default function StudioPoliciesPage() {
       <h2 className="text-xl font-semibold mt-8 mb-3">Home Service Rules</h2>
       <p className="mb-3">We offer home service across Metro Manila with a PHP 1,500 home service fee.</p>
       <ul className="list-disc pl-6 mb-4 space-y-1">
-        <li>Home service bookings require a PHP 500 deposit per slot.</li>
+        <li>Home service bookings require a PHP 1,000 deposit per service.</li>
         <li>Grab transportation back and forth will be shouldered by the client.</li>
         <li>Please provide a clean, well-lit, and comfortable working area.</li>
         <li>A stable table and chair setup is required. We bring our own tools and equipment.</li>

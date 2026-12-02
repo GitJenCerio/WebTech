@@ -37,6 +37,7 @@ import {
   maybeNormalizeManiPediExpressInvoiceItems,
 } from '@/lib/utils/pricing';
 import { cleanCurrencyValue } from '@/lib/utils/currency';
+import { resolveReservationDeposit } from '@/lib/utils/bookingDeposit';
 
 const PAGE_SIZE = 10;
 
@@ -828,8 +829,7 @@ export default function BookingsPage() {
     try {
       setIsVerifyingPaymentProof(true);
 
-      // Reservation is fixed at 500 per slot
-      const depositAmount = selectedBooking.reservationAmount ?? (((selectedBooking.slotCount || 1) * 500));
+      const depositAmount = selectedBooking.reservationAmount ?? resolveReservationDeposit(selectedBooking.slotCount || 1);
       const paymentRes = await fetch(`/api/bookings/${selectedBooking.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },

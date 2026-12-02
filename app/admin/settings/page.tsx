@@ -26,7 +26,7 @@ interface SettingsData {
 
 const DEFAULT_SETTINGS: SettingsData = {
   businessName: 'Glammed Nails by Jhen',
-  reservationFee: 500,
+  reservationFee: 1000,
   adminCommissionRate: 10,
   emailNotifications: true,
   smsNotifications: false,
@@ -174,7 +174,7 @@ export default function SettingsPage() {
                   min={0}
                   value={settings.reservationFee}
                   onChange={(e) => setSettings((s) => ({ ...s, reservationFee: Number(e.target.value) || 0 }))}
-                  placeholder="500"
+                  placeholder="1000"
                   className="max-w-[140px]"
                 />
                 <p className="text-xs text-gray-500">Amount required as deposit for bookings</p>

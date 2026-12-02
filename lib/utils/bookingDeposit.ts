@@ -1,8 +1,7 @@
-/** Reservation deposit per slot (matches public booking flow and admin UI). */
-export const RESERVATION_DEPOSIT_PER_SLOT = 500;
+/** Reservation deposit per service slot (matches public booking flow and admin UI). */
+export const RESERVATION_DEPOSIT_PER_SLOT = 1000;
 
-export function resolveReservationDeposit(slotCount: number, provided?: number): number {
-  if (typeof provided === 'number' && provided > 0) return provided;
+export function resolveReservationDeposit(slotCount: number): number {
   return RESERVATION_DEPOSIT_PER_SLOT * Math.max(1, slotCount);
 }
 

@@ -33,7 +33,7 @@ export async function GET(request: Request) {
       const defaultSettings = await Settings.create({
         _id: 'global',
         businessName: 'Glammed Nails by Jhen',
-        reservationFee: 500,
+        reservationFee: 1000,
         emailNotifications: true,
         smsNotifications: false,
         reminderHoursBefore: 24,

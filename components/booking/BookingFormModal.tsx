@@ -39,7 +39,7 @@ type ClientType = 'new' | 'repeat';
 
 interface BookingFormModalProps {
   isOpen: boolean;
-  slotCount?: number; // Total slots for deposit calc: ₱500 per slot
+  slotCount?: number; // Total service slots for deposit calculation
   isManiPediExpress?: boolean;
   clientType: ClientType;
   serviceLocation?: 'homebased_studio' | 'home_service';
@@ -1108,7 +1108,7 @@ export default function BookingFormModal({
                   <Wallet className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#c4b5a0]" />
                   <p>
                     <span className="font-medium text-[#1c1917]">Reservation deposit:</span>{' '}
-                    {formatPeso(DEPOSIT_PER_SLOT)} per slot — total {formatPeso(DEPOSIT_PER_SLOT * slotCount)} for{' '}
+                    {formatPeso(DEPOSIT_PER_SLOT)} per service — total {formatPeso(DEPOSIT_PER_SLOT * slotCount)} for{' '}
                     {slotCount} slot{slotCount !== 1 ? 's' : ''}
                   </p>
                 </div>

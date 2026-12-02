@@ -15,7 +15,7 @@ const SettingsSchema = new mongoose.Schema(
   {
     _id: { type: String, default: 'global' },
     businessName: { type: String, default: 'Glammed Nails by Jhen' },
-    reservationFee: { type: Number, default: 500 },
+    reservationFee: { type: Number, default: 1000 },
     adminCommissionRate: { type: Number, default: 10, min: 0, max: 100 },
     emailNotifications: { type: Boolean, default: true },
     smsNotifications: { type: Boolean, default: false },

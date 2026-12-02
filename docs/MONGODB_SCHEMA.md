@@ -245,7 +245,7 @@ Single-document app settings (e.g. business name, fees, notifications). Uses a f
 |-------|------|----------|-------|
 | `_id` | String | no | Default `'global'`. |
 | `businessName` | String | no | Default `'Glammed Nails by Jhen'`. |
-| `reservationFee` | Number | no | Default `500`. |
+| `reservationFee` | Number | no | Default `1000` (PHP 1,000 per service). |
 | `adminCommissionRate` | Number | no | Default `10`, min 0, max 100. |
 | `emailNotifications` | Boolean | no | Default `true`. |
 | `smsNotifications` | Boolean | no | Default `false`. |

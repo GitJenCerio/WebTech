@@ -137,7 +137,7 @@ Functional, integration, unit (where implemented), security, boundary/validation
 
 | ID | Title | Precondition | Steps | Test data | Expected result | Actual result | Pass/Fail |
 |----|--------|--------------|-------|-----------|----------------|---------------|-----------|
-| TC-028 | Admin updates global settings | SUPER_ADMIN | 1. `/admin/settings`<br>2. Change reservation fee e.g. ₱500<br>3. Toggle email notifications<br>4. Save | As entered | Settings persist; booking UI reflects fee; toggles honored where wired | | |
+| TC-028 | Admin updates global settings | SUPER_ADMIN | 1. `/admin/settings`<br>2. Change reservation fee e.g. ₱1,000<br>3. Toggle email notifications<br>4. Save | As entered | Settings persist; booking UI reflects fee; toggles honored where wired | | |
 | TC-030 | Audit log records action | ADMIN performs action; SUPER_ADMIN views log | 1. Confirm a booking<br>2. `/admin/audit` as SUPER_ADMIN | e.g. confirm booking | Entry: user, action, resource, IP, time | | |
 | TC-031 | Email on booking confirmation | Pending booking; mail configured | 1. Admin confirms booking | Code + customer email | Resend delivers email with booking context / payment info as implemented | | |
 | TC-032 | Appointment reminder (cron sweep) | Booking `pending` or `confirmed`; customer email; `RESEND_API_KEY` set; appointment in reminder window | 1. `GET /api/cron/notifications` with `x-cron-secret: <CRON_SECRET>` if env set<br>2. Or external scheduler hitting same endpoint on a **frequent** schedule (see note) | Booking whose first slot is ~24h (and ~2h) before send window | Reminder email(s) sent; `NotificationLog` (or equivalent) records `appt_24h` / `appt_2h` | | |

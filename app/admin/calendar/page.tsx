@@ -23,6 +23,7 @@ import { usePricing } from '@/lib/hooks/usePricing';
 import { useNailTechs } from '@/lib/hooks/useNailTechs';
 import { format } from 'date-fns';
 import { cleanCurrencyValue } from '@/lib/utils/currency';
+import { resolveReservationDeposit } from '@/lib/utils/bookingDeposit';
 import {
   getCombinedInvoiceTotal,
   hasAnyRealInvoice,
@@ -727,7 +728,8 @@ export default function CalendarPage() {
         notes: slot.booking?.clientNotes || undefined,
         paymentStatus: slot.booking.paymentStatus,
         slotCount: (slot.booking.slotIds || []).length || 1,
-        reservationAmount: (((slot.booking.slotIds || []).length || 1) * 500),
+        reservationAmount:
+          slot.booking.pricing?.depositRequired ?? resolveReservationDeposit((slot.booking.slotIds || []).length || 1),
         amount: slot.booking.pricing?.total ?? slot.booking.pricing?.paidAmount,
         paidAmount: slot.booking.pricing?.paidAmount ?? 0,
         depositRequired: slot.booking.pricing?.depositRequired,
@@ -981,7 +983,7 @@ export default function CalendarPage() {
     try {
       setIsVerifyingPaymentProof(true);
 
-      const depositAmount = selectedBooking.reservationAmount ?? (((selectedBooking.slotCount || 1) * 500));
+      const depositAmount = selectedBooking.reservationAmount ?? resolveReservationDeposit(selectedBooking.slotCount || 1);
       const paymentRes = await fetch(`/api/bookings/${selectedBooking.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },

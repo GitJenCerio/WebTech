@@ -151,7 +151,7 @@ export default function RussianManicureManilaPage() {
               Russian manicure services in Manila start from a base that reflects the time and skill involved. Add-ons (gel overlay, nail art, etc.) are priced separately.
             </p>
             <p className="text-center text-[#52525b] font-medium">
-              Base Russian manicure: from ₱1,500* — Deposit ₱500 to secure your slot.
+              Base Russian manicure: from ₱1,500* — Deposit ₱1,000 to secure your service.
             </p>
             <p className="text-center text-[#a1a1aa] text-sm mt-2">
               *Final price depends on finish and add-ons. Confirm at booking.

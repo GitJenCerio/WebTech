@@ -26,7 +26,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         question: 'Is there a deposit required?',
-        answer: 'Yes, a ₱500 deposit is required to secure your appointment. This will be deducted from your total bill during your visit. Deposits are non-refundable but may be transferred if you reschedule within the allowed timeframe.',
+        answer: 'Yes, a ₱1,000 deposit per service is required to secure your appointment. This will be deducted from your total bill during your visit. Deposits are non-refundable but may be transferred if you reschedule within the allowed timeframe.',
       },
       {
         question: "What if I'm late?",
@@ -127,7 +127,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         question: 'Is the deposit deductible from the total?',
-        answer: 'Yes, your ₱500 deposit will be deducted from your final total on the day of your appointment.',
+        answer: 'Yes, your ₱1,000 deposit per service will be deducted from your final total on the day of your appointment.',
       },
     ],
   },

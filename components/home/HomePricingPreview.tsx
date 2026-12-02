@@ -17,7 +17,7 @@ export default function HomePricingPreview() {
           Pricing
         </h2>
         <p className="text-[#71717a] mb-6 text-sm sm:text-base">
-          Transparent pricing for all our services. Base Russian manicure from ₱1,500. Deposit ₱500 per slot to secure your appointment.
+          Transparent pricing for all our services. Base Russian manicure from ₱1,500. Deposit ₱1,000 per service to secure your appointment.
         </p>
         <Link
           href="/pricing"

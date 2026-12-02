@@ -94,7 +94,7 @@ export default function RussianManicurePage() {
             <p className="text-[#71717a] text-sm sm:text-base text-center mb-4 max-w-xl mx-auto">
               Russian manicure services start from a base that reflects the time and skill involved. Add-ons (gel overlay, nail art) are priced separately.
             </p>
-            <p className="text-center text-[#52525b] font-medium">Base Russian manicure: from ₱1,500* — Deposit ₱500 to secure your slot.</p>
+            <p className="text-center text-[#52525b] font-medium">Base Russian manicure: from ₱1,500* — Deposit ₱1,000 to secure your service.</p>
             <p className="text-center text-[#a1a1aa] text-sm mt-2">*Final price depends on finish and add-ons. Confirm at booking.</p>
             <div className="text-center mt-6">
               <Link href="/booking" className="brand-cta">

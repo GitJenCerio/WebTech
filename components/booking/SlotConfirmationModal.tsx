@@ -16,7 +16,7 @@ interface SlotConfirmationModalProps {
   slotTime: string;
   slotType?: 'regular' | 'with_squeeze_fee' | null;
   linkedSlotTimes?: string[];
-  slotCount?: number; // Total slots (1 + linked), for deposit calc: ₱500 per slot
+  slotCount?: number; // Total service slots (1 + linked) for deposit calculation
   serviceName?: string;
   onConfirm: () => void;
   onBack: () => void;

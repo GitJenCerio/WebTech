@@ -158,7 +158,7 @@ export async function POST(request: Request) {
     }
 
     const pricingTotal = typeof pricing?.total === 'number' ? pricing.total : 0;
-    const pricingDeposit = resolveReservationDeposit(slotIds.length, pricing?.depositRequired);
+    const pricingDeposit = resolveReservationDeposit(slotIds.length);
 
     const isExpress = isExpressManiPediServiceType(service.type);
     if (isExpress) {

@@ -187,7 +187,7 @@ export default function Pricing({ asPage }: PricingProps) {
               <div className="text-xs mb-4 text-[#71717a]">
                 <p className="mb-1 text-center leading-snug">• All nail services come with 5 days warranty.</p>
                 <p className="text-[10px] sm:text-xs text-[#52525b] text-center leading-snug">
-                  • ₱500 per slot advance deposit upon booking is required to secure your slot(s); non-refundable, but deductible from the total payment.
+                  • ₱1,000 per service advance deposit upon booking is required to secure your service(s); non-refundable, but deductible from the total payment.
                 </p>
               </div>
               <Link
