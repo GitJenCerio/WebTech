@@ -153,6 +153,7 @@ export default function CalendarPage() {
     clientEmail?: string;
     clientPhone?: string;
     clientSocialMediaName?: string;
+    clientIsVIP?: boolean;
     service: string;
     secondaryServiceType?: string;
     serviceMode?: 'single_tech' | 'simultaneous_two_techs';
@@ -319,6 +320,7 @@ export default function CalendarPage() {
             customerEmail: slot.booking.customerEmail,
             customerPhone: slot.booking.customerPhone,
             customerSocialMediaName: slot.booking.customerSocialMediaName,
+            customerIsVIP: slot.booking.customerIsVIP,
             nailTechId: slot.booking.nailTechId,
             slotIds: slot.booking.slotIds,
             expressGroupId: slot.booking.expressGroupId || null,
@@ -717,6 +719,7 @@ export default function CalendarPage() {
         clientEmail: slot.booking?.customerEmail,
         clientPhone: slot.booking?.customerPhone,
         clientSocialMediaName: slot.booking?.customerSocialMediaName,
+        clientIsVIP: slot.booking?.customerIsVIP,
         service: slot.booking?.service?.type || slot.service || 'Nail Service',
         secondaryServiceType: slot.booking?.service?.secondaryServiceType || 'Pedicure',
         serviceMode: slot.booking?.service?.mode || (expressSegment ? 'simultaneous_two_techs' : undefined),

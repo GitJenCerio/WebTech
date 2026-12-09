@@ -73,6 +73,7 @@ interface BookingDetailsModalProps {
     clientEmail?: string;
     clientPhone?: string;
     clientSocialMediaName?: string;
+    clientIsVIP?: boolean;
     service: string;
     secondaryServiceType?: string;
     /** From booking.service.mode — dual-tech detection when type is a display string */
@@ -364,7 +365,14 @@ export default function BookingDetailsModal({
                 </button>
               </div>
             </div>
-            <h3 className="font-heading text-lg sm:text-xl text-ink">{booking.clientName}</h3>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h3 className="font-heading text-lg sm:text-xl text-ink">{booking.clientName}</h3>
+              {booking.clientIsVIP && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                  <Sparkles size={11} className="fill-amber-500 text-amber-500" /> VIP
+                </span>
+              )}
+            </div>
             {(booking.bookingCode || onViewClient) && (
               <div className="flex items-center gap-1.5 mt-0.5">
                 {booking.bookingCode && (

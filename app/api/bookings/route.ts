@@ -444,7 +444,7 @@ export async function GET(request: Request) {
     const slotIds = rawSlotIds.filter((id) => mongoose.Types.ObjectId.isValid(id) && String(id).length === 24);
     const customers = customerIds.length
       ? await Customer.find({ _id: { $in: customerIds } })
-          .select('_id name email phone socialMediaName')
+          .select('_id name email phone socialMediaName isVIP')
           .lean()
       : [];
     const customerById = new Map(
@@ -455,6 +455,7 @@ export async function GET(request: Request) {
           email: customer.email,
           phone: customer.phone,
           socialMediaName: customer.socialMediaName,
+          isVIP: customer.isVIP ?? false,
         },
       ])
     );
@@ -532,6 +533,7 @@ export async function GET(request: Request) {
           customerEmail: customerById.get(String(booking.customerId))?.email || '',
           customerPhone: customerById.get(String(booking.customerId))?.phone || '',
           customerSocialMediaName: customerById.get(String(booking.customerId))?.socialMediaName || '',
+          customerIsVIP: customerById.get(String(booking.customerId))?.isVIP || false,
           nailTechId: booking.nailTechId,
           slotIds: booking.slotIds,
           appointmentDate: slotInfo?.date || null,
