@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Calendar, MapPin, Phone, AtSign, Sparkles, CreditCard, User, Link2, Copy, Check } from 'lucide-react';
+import { Calendar, Clock, MapPin, Phone, AtSign, Sparkles, CreditCard, User, Link2, Copy, Check } from 'lucide-react';
 import { toast } from 'sonner';
 import type { BookingStatus } from '../StatusBadge';
 import {
@@ -74,6 +74,7 @@ interface BookingDetailsModalProps {
     clientPhone?: string;
     clientSocialMediaName?: string;
     clientIsVIP?: boolean;
+    bookingCreatedAt?: string;
     service: string;
     secondaryServiceType?: string;
     /** From booking.service.mode — dual-tech detection when type is a display string */
@@ -273,6 +274,11 @@ export default function BookingDetailsModal({
     return unique.map(formatTime12Hour).join(' & ');
   })();
   const formattedDate = formatDateYyyyMmDd(booking.date);
+  const formattedCreatedAt = (() => {
+    if (!booking.bookingCreatedAt) return '';
+    const createdAt = new Date(booking.bookingCreatedAt);
+    return Number.isNaN(createdAt.getTime()) ? '' : format(createdAt, "MMM d, yyyy 'at' h:mm a");
+  })();
   const dateTimeStr = `${formattedDate} · ${timeStr}`;
   const locationLabel = booking.serviceLocation === 'home_service' ? 'Home Service' : booking.serviceLocation === 'homebased_studio' ? 'Homebased Studio' : '';
   const isConfirmed = ['CONFIRMED', 'confirmed'].includes(booking.status);
@@ -459,6 +465,12 @@ export default function BookingDetailsModal({
                 </span>
               </div>
             </div>
+            {formattedCreatedAt && (
+              <div className="mt-2 flex items-center justify-end gap-1 text-[10px] text-muted-foreground">
+                <Clock size={12} className="flex-shrink-0" strokeWidth={2} />
+                <span>Created {formattedCreatedAt}</span>
+              </div>
+            )}
           </div>
 
           {booking.paymentProofUrl && (

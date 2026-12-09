@@ -88,6 +88,7 @@ interface Booking {
   clientPhone?: string;
   clientEmail?: string;
   customerIsVIP?: boolean;
+  bookingCreatedAt?: string;
   amountPaid?: number;
   clientPhotos?: {
     inspiration: ClientPhoto[];
@@ -137,6 +138,7 @@ export default function BookingsPage() {
     clientPhone?: string;
     clientSocialMediaName?: string;
     clientIsVIP?: boolean;
+    bookingCreatedAt?: string;
     service: string;
     secondaryServiceType?: string;
     serviceMode?: 'single_tech' | 'simultaneous_two_techs';
@@ -235,6 +237,7 @@ export default function BookingsPage() {
       clientPhone: booking.customerPhone || '',
       clientEmail: booking.customerEmail || '',
       customerIsVIP: booking.customerIsVIP ?? false,
+      bookingCreatedAt: booking.createdAt,
             service: booking.service?.type || 'Nail Service',
             chosenServices: booking.service?.chosenServices,
             serviceLocation: booking.service?.location,
@@ -1251,6 +1254,7 @@ export default function BookingsPage() {
       clientEmail: item.clientEmail,
       clientSocialMediaName: item.socialName,
       clientIsVIP: item.customerIsVIP,
+      bookingCreatedAt: item.bookingCreatedAt,
       service: item.service,
       secondaryServiceType: item.secondaryServiceType,
       serviceMode: item.serviceMode,

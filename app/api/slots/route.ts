@@ -220,6 +220,7 @@ export async function GET(request: Request) {
             customerPhone: customerById.get(String(booking.customerId))?.phone || '',
             customerSocialMediaName: customerById.get(String(booking.customerId))?.socialMediaName || '',
             customerIsVIP: customerById.get(String(booking.customerId))?.isVIP || false,
+            createdAt: booking.createdAt ? new Date(booking.createdAt).toISOString() : null,
             slotIds: booking.slotIds || [],
             service,
             status: booking.status,
