@@ -351,6 +351,14 @@
   background-color: #f7f6f4;
 }
 
+.home-service-booking-row > td {
+  background-color: #f5dfb3 !important;
+}
+
+.home-service-booking-row:hover > td {
+  background-color: #edcc8f !important;
+}
+
 /* Chart Placeholder */
 .chart-placeholder {
   background-color: #f7f6f4;
@@ -701,4 +709,12 @@
 .admin-dashboard .card.slot-card-pending {
   background-color: #d6e6f0 !important;
   color: #1c1917 !important;
+}
+
+.admin-dashboard .card.slot-card-home-service {
+  background-color: #f5dfb3 !important;
+}
+
+.admin-dashboard .card.slot-card-home-service:hover {
+  background-color: #edcc8f !important;
 }

@@ -1562,7 +1562,10 @@ export default function BookingsPage() {
                   </tr>
                 ) : (
                   paginatedBookings.map((item) => (
-                    <tr key={item.id} className="hover:bg-[#fffcfa] transition-colors duration-100 group">
+                    <tr
+                      key={item.id}
+                      className={`${item.serviceLocation === 'home_service' ? 'home-service-booking-row' : ''} hover:bg-[#fffcfa] transition-colors duration-100 group`}
+                    >
                       <td className="px-5 py-3.5 text-gray-500 whitespace-nowrap tabular-nums">
                         {item.date ? (() => {
                           const d = new Date(item.date);
@@ -1637,7 +1640,7 @@ export default function BookingsPage() {
               paginatedBookings.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-[#e7e2db] bg-white p-4 shadow-sm space-y-3"
+                  className={`rounded-xl border p-4 shadow-sm space-y-3 ${item.serviceLocation === 'home_service' ? 'border-[#d6bd82] bg-[#f5dfb3]' : 'border-[#e7e2db] bg-white'}`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>

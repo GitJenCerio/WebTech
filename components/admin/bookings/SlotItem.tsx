@@ -105,7 +105,7 @@ export default function SlotItem({
       tabIndex={isClickable ? 0 : undefined}
       onClick={isClickable ? handleClick : undefined}
       onKeyDown={isClickable ? (e) => e.key === 'Enter' && handleClick() : undefined}
-      className={`card mb-2 ${isHidden ? 'border-warning' : ''} ${isClickable ? 'cursor-pointer' : ''} ${['confirmed', 'CONFIRMED'].includes(status) ? 'slot-card-confirmed' : ''} ${['pending', 'PENDING_PAYMENT'].includes(status) ? 'slot-card-pending' : ''}`}
+      className={`card mb-2 ${isHidden ? 'border-warning' : ''} ${isClickable ? 'cursor-pointer' : ''} ${['confirmed', 'CONFIRMED'].includes(status) ? 'slot-card-confirmed' : ''} ${['pending', 'PENDING_PAYMENT'].includes(status) ? 'slot-card-pending' : ''} ${serviceLocation === 'home_service' ? 'slot-card-home-service' : ''}`}
       style={{
         borderRadius: 0,
         border: isHidden ? '2px solid #c4b5a0' : '1px solid #e7e2db',

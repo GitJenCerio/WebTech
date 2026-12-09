@@ -16,6 +16,7 @@ interface Slot {
   status: string;
   isHidden?: boolean;
   clientName?: string;
+  serviceLocation?: 'homebased_studio' | 'home_service';
   booking?: {
     id?: string;
     status?: string;
@@ -234,9 +235,9 @@ export default function CalendarPanel({
       pending: number;
       hidden: number;
       total: number;
-      bookedNames: string[];
-      completedNames: string[];
-      pendingNames: string[];
+      bookedNames: Array<{ name: string; isHomeService: boolean }>;
+      completedNames: Array<{ name: string; isHomeService: boolean }>;
+      pendingNames: Array<{ name: string; isHomeService: boolean }>;
     }>();
     slots.forEach((slot) => {
       if (!slot.date) return;
@@ -248,16 +249,17 @@ export default function CalendarPanel({
       data.total++;
       if (slot.isHidden) data.hidden++;
       const name = (slot as Slot).clientName?.trim() || '';
+      const nameEntry = { name, isHomeService: slot.serviceLocation === 'home_service' };
       if (slot.status === 'available') data.available++;
       else if (slot.status === 'completed' || slot.status === 'COMPLETED') {
         data.completed++;
-        if (name) data.completedNames.push(name);
+        if (name) data.completedNames.push(nameEntry);
       } else if (slot.status === 'booked' || slot.status === 'confirmed' || slot.status === 'CONFIRMED') {
         data.booked++;
-        if (name) data.bookedNames.push(name);
+        if (name) data.bookedNames.push(nameEntry);
       } else if (slot.status === 'pending' || slot.status === 'PENDING_PAYMENT') {
         data.pending++;
-        if (name) data.pendingNames.push(name);
+        if (name) data.pendingNames.push(nameEntry);
       }
     });
     return map;
@@ -536,13 +538,13 @@ export default function CalendarPanel({
                           key={i}
                           className="badge rounded-none"
                           style={{
-                            backgroundColor: CALENDAR_STATUS.confirmed.bg,
-                            color: CALENDAR_STATUS.confirmed.fg,
+                            backgroundColor: name.isHomeService ? '#f5dfb3' : CALENDAR_STATUS.confirmed.bg,
+                            color: name.isHomeService ? '#713f12' : CALENDAR_STATUS.confirmed.fg,
                             fontSize: '0.75rem',
                             fontWeight: 500,
                           }}
                         >
-                          {name}
+                          {name.name}
                         </span>
                       ))}
                     </div>
@@ -555,13 +557,13 @@ export default function CalendarPanel({
                           key={i}
                           className="badge rounded-none"
                           style={{
-                            backgroundColor: CALENDAR_STATUS.completed.bg,
-                            color: CALENDAR_STATUS.completed.fg,
+                            backgroundColor: name.isHomeService ? '#f5dfb3' : CALENDAR_STATUS.completed.bg,
+                            color: name.isHomeService ? '#713f12' : CALENDAR_STATUS.completed.fg,
                             fontSize: '0.75rem',
                             fontWeight: 500,
                           }}
                         >
-                          {name}
+                          {name.name}
                         </span>
                       ))}
                     </div>
@@ -574,13 +576,13 @@ export default function CalendarPanel({
                           key={i}
                           className="badge rounded-none"
                           style={{
-                            backgroundColor: CALENDAR_STATUS.pending.bg,
-                            color: CALENDAR_STATUS.pending.fg,
+                            backgroundColor: name.isHomeService ? '#f5dfb3' : CALENDAR_STATUS.pending.bg,
+                            color: name.isHomeService ? '#713f12' : CALENDAR_STATUS.pending.fg,
                             fontSize: '0.75rem',
                             fontWeight: 500,
                           }}
                         >
-                          {name}
+                          {name.name}
                         </span>
                       ))}
                     </div>
@@ -593,14 +595,15 @@ export default function CalendarPanel({
                       ) : (
                         sortedSlots.map((slot) => {
                             const { bg, fg } = getCalendarSlotColors(slot.status, (slot as Slot).isHidden);
+                          const isHomeService = slot.serviceLocation === 'home_service';
                             return (
                           <button
                             key={slot.id}
                             type="button"
                             className="d-flex flex-column align-items-start gap-0 px-3 py-2 border-0 w-100 text-start rounded-none"
                             style={{
-                              background: bg,
-                              color: fg,
+                              background: isHomeService ? '#f5dfb3' : bg,
+                              color: isHomeService ? '#713f12' : fg,
                               fontSize: '0.875rem',
                               cursor: onSlotClick ? 'pointer' : 'default',
                             }}
@@ -719,7 +722,7 @@ export default function CalendarPanel({
                         <span className="d-md-none">{counts.completed}</span>
                         <span className="d-none d-md-flex flex-column gap-0 text-start" style={{ maxWidth: '100%', overflow: 'hidden' }}>
                           {counts.completedNames?.length ? counts.completedNames.map((name, i) => (
-                            <span key={i} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={name}>{name}</span>
+                            <span key={i} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', backgroundColor: name.isHomeService ? '#f5dfb3' : undefined, color: name.isHomeService ? '#5c4a32' : undefined }} title={name.name}>{name.name}</span>
                           )) : counts.completed}
                         </span>
                       </span>
@@ -743,7 +746,7 @@ export default function CalendarPanel({
                         <span className="d-md-none">{counts.booked}</span>
                         <span className="d-none d-md-flex flex-column gap-0 text-start" style={{ maxWidth: '100%', overflow: 'hidden' }}>
                           {counts.bookedNames?.length ? counts.bookedNames.map((name, i) => (
-                            <span key={i} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={name}>{name}</span>
+                            <span key={i} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', backgroundColor: name.isHomeService ? '#f5dfb3' : undefined, color: name.isHomeService ? '#5c4a32' : undefined }} title={name.name}>{name.name}</span>
                           )) : counts.booked}
                         </span>
                       </span>
@@ -767,7 +770,7 @@ export default function CalendarPanel({
                         <span className="d-md-none">{counts.pending}</span>
                         <span className="d-none d-md-flex flex-column gap-0 text-start" style={{ maxWidth: '100%', overflow: 'hidden' }}>
                           {counts.pendingNames?.length ? counts.pendingNames.map((name, i) => (
-                            <span key={i} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={name}>{name}</span>
+                            <span key={i} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', backgroundColor: name.isHomeService ? '#f5dfb3' : undefined, color: name.isHomeService ? '#5c4a32' : undefined }} title={name.name}>{name.name}</span>
                           )) : counts.pending}
                         </span>
                       </span>

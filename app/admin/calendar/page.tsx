@@ -59,6 +59,7 @@ interface Slot {
   clientEmail?: string;
   clientPhone?: string;
   clientSocialMediaName?: string;
+  serviceLocation?: 'homebased_studio' | 'home_service';
   service?: string;
   serviceMode?: 'single_tech' | 'simultaneous_two_techs';
   expressSegment?: 'manicure' | 'pedicure' | null;
@@ -307,6 +308,7 @@ export default function CalendarPage() {
       clientEmail: slot.booking?.customerEmail,
       clientPhone: slot.booking?.customerPhone,
       clientSocialMediaName: slot.booking?.customerSocialMediaName,
+      serviceLocation: slot.booking?.service?.location,
       service: slot.booking?.service?.type,
       serviceMode: slot.booking?.service?.mode,
       isHidden: slot.isHidden || false,
