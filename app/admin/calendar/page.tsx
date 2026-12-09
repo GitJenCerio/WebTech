@@ -74,6 +74,7 @@ interface Slot {
     customerEmail?: string;
     customerPhone?: string;
     customerSocialMediaName?: string;
+    customerIsVIP?: boolean;
     nailTechId?: string;
     slotIds?: string[];
     expressGroupId?: string | null;
