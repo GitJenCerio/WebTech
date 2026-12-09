@@ -108,6 +108,7 @@ export default function ChangeServiceModal({
   const [selectedServiceType, setSelectedServiceType] = useState<string>(
     mapServiceToStandardDisplay(currentService)
   );
+  const [selectedServiceLocation, setSelectedServiceLocation] = useState<'homebased_studio' | 'home_service'>(currentServiceLocation);
   const [chosenServices, setChosenServices] = useState<string[]>(currentChosenServices);
   const [error, setError] = useState<string | null>(null);
 
@@ -126,7 +127,7 @@ export default function ChangeServiceModal({
   const [selectedSlotId, setSelectedSlotId] = useState('');
 
   const simultaneous = isSimultaneous(selectedServiceType);
-  const requiredSlots = getRequiredSlotCountForService(selectedServiceType, currentServiceLocation);
+  const requiredSlots = getRequiredSlotCountForService(selectedServiceType, selectedServiceLocation);
   const needsMoreSlots = !simultaneous && requiredSlots > currentSlotCount;
   const canChangeWithoutReschedule = !simultaneous && requiredSlots <= currentSlotCount;
 
@@ -259,6 +260,7 @@ export default function ChangeServiceModal({
     if (open) {
       const display = mapServiceToStandardDisplay(currentService);
       setSelectedServiceType(display);
+      setSelectedServiceLocation(currentServiceLocation);
       setChosenServices(Array.isArray(currentChosenServices) ? currentChosenServices : []);
       setError(null);
       if (isSimultaneous(display)) {
@@ -277,7 +279,7 @@ export default function ChangeServiceModal({
       setSelectedSlotId('');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, currentService]);
+  }, [open, currentService, currentServiceLocation]);
 
   // Reset dual / upgrade state when service type changes
   useEffect(() => {
@@ -330,7 +332,7 @@ export default function ChangeServiceModal({
         if (dualSlotIds.length < 2) return;
         await onConfirm({
           type: selectedServiceType,
-          location: currentServiceLocation,
+          location: selectedServiceLocation,
           chosenServices: chosenServices.length > 0 ? chosenServices : undefined,
           secondaryNailTechId: pedicureTechId,
           newSlotIds: dualSlotIds,
@@ -343,7 +345,7 @@ export default function ChangeServiceModal({
         if (upgradeSlotIds.length < requiredSlots) return;
         await onConfirm({
           type: selectedServiceType,
-          location: currentServiceLocation,
+          location: selectedServiceLocation,
           chosenServices: chosenServices.length > 0 ? chosenServices : undefined,
           newSlotIds: upgradeSlotIds,
         });
@@ -351,7 +353,7 @@ export default function ChangeServiceModal({
         if (!canChangeWithoutReschedule) return;
         await onConfirm({
           type: selectedServiceType,
-          location: currentServiceLocation,
+          location: selectedServiceLocation,
           chosenServices: chosenServices.length > 0 ? chosenServices : undefined,
         });
       }
@@ -382,6 +384,23 @@ export default function ChangeServiceModal({
         </DialogHeader>
 
         <div className="overflow-y-auto flex-1 space-y-2.5 py-1 min-h-0">
+          <div>
+            <Label>Service location *</Label>
+            <Select
+              value={selectedServiceLocation}
+              onValueChange={(value) => setSelectedServiceLocation(value as 'homebased_studio' | 'home_service')}
+              disabled={isLoading}
+            >
+              <SelectTrigger className="h-9 mt-1">
+                <SelectValue placeholder="Select location" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="homebased_studio">Studio</SelectItem>
+                <SelectItem value="home_service">Home Service</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
           {/* Service type */}
           <div>
             <Label>Service type *</Label>
@@ -393,8 +412,8 @@ export default function ChangeServiceModal({
                 {SERVICE_TYPES.map((s) => (
                   <SelectItem key={s} value={s}>
                     {s}
-                    {!isSimultaneous(s) && getRequiredSlotCountForService(s, currentServiceLocation) > 1
-                      ? ` (${getRequiredSlotCountForService(s, currentServiceLocation)} slots)`
+                    {!isSimultaneous(s) && getRequiredSlotCountForService(s, selectedServiceLocation) > 1
+                      ? ` (${getRequiredSlotCountForService(s, selectedServiceLocation)} slots)`
                       : ''}
                   </SelectItem>
                 ))}
