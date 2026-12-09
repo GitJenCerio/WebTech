@@ -27,7 +27,7 @@ import { useNailTechs } from '@/lib/hooks/useNailTechs';
 import { formatTime12Hour } from '@/lib/utils';
 import { normalizeSlotTime } from '@/lib/constants/slots';
 import { findConsecutiveAvailableSlots } from '@/lib/utils/consecutiveSlots';
-import { CHOSEN_SERVICE_LABELS } from '@/lib/serviceLabels';
+import { CHOSEN_SERVICE_LABELS, getServiceTypeDisplayLabel } from '@/lib/serviceLabels';
 import { getRequiredSlotCountForService } from '@/lib/serviceSlotCount';
 import { isExpressManiPediServiceType } from '@/lib/utils/bookingInvoice';
 import type { ServiceType } from '@/lib/types';
@@ -314,7 +314,7 @@ export default function AddBookingModal({
         return;
       }
       if (manicureTechId === pedicureTechId) {
-        setError('Please select two different nail techs for Mani + Pedi Express');
+        setError('Please select two different nail techs for Two-Tech VIP Express');
         return;
       }
     } else if (!nailTechId) {
@@ -523,7 +523,7 @@ export default function AddBookingModal({
                 <SelectContent>
                   {SERVICE_TYPES.map((s) => (
                     <SelectItem key={s} value={s}>
-                      {s}
+                      {getServiceTypeDisplayLabel(s)}
                     </SelectItem>
                   ))}
                 </SelectContent>

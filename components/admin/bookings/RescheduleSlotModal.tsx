@@ -28,7 +28,7 @@ import { formatTime12Hour } from '@/lib/utils';
 import { normalizeSlotTime } from '@/lib/constants/slots';
 import { findConsecutiveAvailableSlots } from '@/lib/utils/consecutiveSlots';
 import { getRequiredSlotCountForService } from '@/lib/serviceSlotCount';
-import { mapServiceToStandardDisplay } from '@/lib/serviceLabels';
+import { mapServiceToStandardDisplay, getServiceTypeDisplayLabel } from '@/lib/serviceLabels';
 import type { ServiceType } from '@/lib/types';
 
 const SERVICE_TYPES: ServiceType[] = [
@@ -109,7 +109,7 @@ export default function RescheduleSlotModal({
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [selectedSlotId, setSelectedSlotId] = useState('');
 
-  // ── Dual-tech state (Mani + Pedi Express) ─────────────────────
+  // ── Dual-tech state (Two-Tech VIP Express) ─────────────────────
   const [manicureTechId, setManicureTechId] = useState('');
   const [pedicureTechId, setPedicureTechId] = useState('');
   const [maniSlots, setManiSlots] = useState<Slot[]>([]);
@@ -152,7 +152,7 @@ export default function RescheduleSlotModal({
     return chain.map((s) => String(s._id ?? (s as { id?: string }).id));
   }, [selectedSlotId, availableSlots, allSlots, requiredSlots, isSimultaneous, findNextConsecutiveAvailable]);
 
-  // ── Common times for dual-tech (Mani + Pedi Express) ──────────
+  // ── Common times for dual-tech (Two-Tech VIP Express) ──────────
   const commonTimes = useMemo(() => {
     if (!isSimultaneous || maniSlots.length === 0 || pediSlots.length === 0) return [];
     const maniTimes = new Set(
@@ -362,7 +362,7 @@ export default function RescheduleSlotModal({
               <SelectContent>
                 {SERVICE_TYPES.map((s) => (
                   <SelectItem key={s} value={s}>
-                    {s}
+                    {getServiceTypeDisplayLabel(s)}
                     {!isSimultaneousService(s) &&
                     getRequiredSlotCountForService(s, currentServiceLocation || 'homebased_studio') > 1
                       ? ` (${getRequiredSlotCountForService(s, currentServiceLocation || 'homebased_studio')} slots)`
@@ -373,7 +373,7 @@ export default function RescheduleSlotModal({
             </Select>
             {selectedServiceType !== originalServiceDisplay && (
               <p className="text-xs text-amber-700 mt-1">
-                Service will be updated to {selectedServiceType} when you confirm.
+                Service will be updated to {getServiceTypeDisplayLabel(selectedServiceType)} when you confirm.
               </p>
             )}
           </div>

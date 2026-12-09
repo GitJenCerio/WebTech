@@ -9,6 +9,7 @@ import {
   SQUEEZE_IN_FEE,
   formatPeso,
 } from '@/lib/constants/policy';
+import { getSlotServiceDisplay } from '@/lib/serviceLabels';
 
 interface SlotConfirmationModalProps {
   isOpen: boolean;
@@ -54,7 +55,7 @@ export default function SlotConfirmationModal({
   const allSlotTimes = [slotTime, ...linkedSlotTimes].filter(Boolean);
   const toMinutes = (time: string) => {
     const [h, m] = String(time).split(':').map(Number);
-    if (!Number.isFinite(h) || !Number.isFinite(m)) return Number.NaN;
+                    <p className="text-sm text-[#1c1917] mt-0.5">{getSlotServiceDisplay(serviceName)}</p>
     return h * 60 + m;
   };
   const sortedTimes = [...allSlotTimes].sort((a, b) => toMinutes(a) - toMinutes(b));
@@ -128,7 +129,7 @@ export default function SlotConfirmationModal({
               <div className="brand-note-strong flex items-start gap-2.5">
                 <Sparkles className="w-4 h-4 flex-shrink-0 mt-0.5" />
                 <p className="text-sm">
-                  This is a Mani + Pedi Express service. An additional {formatPeso(MANI_PEDI_EXPRESS_FEE)} fee is
+                  This is a Two-Tech VIP Express service. An additional {formatPeso(MANI_PEDI_EXPRESS_FEE)} fee is
                   charged on top of your total.
                 </p>
               </div>

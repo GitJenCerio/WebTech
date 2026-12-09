@@ -376,7 +376,7 @@ export default function AvailableSlotsExport() {
                 </SelectTrigger>
                 <SelectContent className="text-xs">
                   <SelectItem value="all" className="text-xs">All available slots</SelectItem>
-                  <SelectItem value="express" className="text-xs">Mani + Pedi Express slots</SelectItem>
+                  <SelectItem value="express" className="text-xs">Two-Tech VIP Express slots</SelectItem>
                 </SelectContent>
               </Select>
 
@@ -453,7 +453,7 @@ export default function AvailableSlotsExport() {
                   crossOrigin="anonymous"
                 />
                 <div style={{ fontSize: 18, color: '#1c1917', fontWeight: 500, marginTop: 8, fontFamily: "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif", letterSpacing: '-0.01em' }}>
-                  {viewMode === 'express' ? 'Mani + Pedi Express — Available Slots' : 'Available Slots'}
+                  {viewMode === 'express' ? 'Two-Tech VIP Express — Available Slots' : 'Available Slots'}
                 </div>
                 <div style={{ fontSize: 13, fontWeight: 600, marginTop: 4, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#78716c' }}>{periodLabel}</div>
               </div>
@@ -462,7 +462,7 @@ export default function AvailableSlotsExport() {
               {viewMode === 'express' ? (
                 <div style={{ textAlign: 'center', marginBottom: 18, fontSize: 12, color: '#444' }}>
                   <span style={{ fontWeight: 600, color: '#b45309' }}>
-                    Mani + Pedi Express = 2 nail techs at the same time (+₱300 fee).
+                    Two-Tech VIP Express = 2 nail techs at the same time (+₱300 fee).
                   </span>
                   <div style={{ marginTop: 2, color: '#888' }}>
                     Times below have at least 2 nail techs available simultaneously.

@@ -406,8 +406,8 @@ export default function BookingFormModal({
               <div className="brand-note-strong mb-4 flex items-start gap-2.5">
                 <CreditCard className="w-4 h-4 flex-shrink-0 mt-0.5" />
                 <p className="text-xs sm:text-sm">
-                  <span className="font-medium">Mani + Pedi Express notice:</span> An additional fee of{' '}
-                  {formatPeso(MANI_PEDI_EXPRESS_FEE)} applies for Mani + Pedi Express.
+                  <span className="font-medium">Two-Tech VIP Express notice:</span> An additional fee of{' '}
+                  {formatPeso(MANI_PEDI_EXPRESS_FEE)} applies for Two-Tech VIP Express.
                 </p>
               </div>
             )}

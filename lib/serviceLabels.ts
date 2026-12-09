@@ -15,6 +15,8 @@ export const CHOSEN_SERVICE_LABELS: Record<string, string> = {
 };
 
 /** Standard display names (no backend codes like mani_pedi on frontend) */
+export const TWO_TECH_VIP_EXPRESS_LABEL = 'Two-Tech VIP Express';
+
 export const STANDARD_SERVICE_NAMES = [
   'Manicure', 'Pedicure', 'Manicure + Pedicure',
   'Mani + Pedi Express',
@@ -51,8 +53,16 @@ export function getChosenServicesDisplay(chosenServices: string[] | undefined): 
 
 export function getSlotServiceDisplay(type: string | undefined): string {
   if (!type) return 'Nail Service';
+  const displayName = getServiceTypeDisplayLabel(type);
+  if (displayName !== type) return displayName;
   const key = type.toLowerCase().replace(/\s+/g, '_');
   return SLOT_SERVICE_LABELS[key] || type;
+}
+
+export function getServiceTypeDisplayLabel(type: string): string {
+  const key = type.toLowerCase().trim().replace(/[\s_-]+/g, ' ');
+  if (key.includes('express') || key.includes('simultaneous')) return TWO_TECH_VIP_EXPRESS_LABEL;
+  return type;
 }
 
 /** Map any stored service value (legacy or display) to the standard display name for form/select. */

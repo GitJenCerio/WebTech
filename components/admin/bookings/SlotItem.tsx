@@ -85,7 +85,7 @@ export default function SlotItem({
 
   /** Batch badge: same combined label on both simultaneous slot cards */
   const serviceBadge = isSimultaneous
-    ? { label: 'Mani+Pedi Express', style: SERVICE_BADGE_STYLE }
+    ? { label: 'Two-Tech VIP Express', style: SERVICE_BADGE_STYLE }
     : getServiceBadge(service);
 
   const expressTechSuffix =

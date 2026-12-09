@@ -54,7 +54,7 @@ const SERVICE_REF_KEYS = [
   { value: 'service-3', label: 'BIAB/Gel Overlay (With Extensions)' },
   { value: 'service-4', label: 'Nail Art' },
   { value: 'service-5', label: 'Russian Pedicure with Gel Overlay' },
-  { value: 'service-6', label: 'Mani + Pedi Express' },
+  { value: 'service-6', label: 'Two-Tech VIP Express' },
   { value: 'service-7', label: 'Nail Repair' },
 ];
 

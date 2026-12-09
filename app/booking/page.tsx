@@ -31,13 +31,13 @@ const SERVICE_OPTIONS: Record<ServiceLocation, { value: BookingServiceType; labe
     { value: 'manicure', label: 'Manicure' },
     { value: 'pedicure', label: 'Pedicure' },
     { value: 'mani_pedi', label: 'Mani + Pedi Combo' },
-    { value: 'mani_pedi_simultaneous', label: 'Mani + Pedi Express' },
+    { value: 'mani_pedi_simultaneous', label: 'Two-Tech VIP Express' },
   ],
   home_service: [
     { value: 'manicure', label: 'Manicure' },
     { value: 'pedicure', label: 'Pedicure' },
     { value: 'mani_pedi', label: 'Mani + Pedi Combo' },
-    { value: 'mani_pedi_simultaneous', label: 'Mani + Pedi Express' },
+    { value: 'mani_pedi_simultaneous', label: 'Two-Tech VIP Express' },
   ],
 };
 
@@ -732,7 +732,7 @@ export default function BookingPage() {
                     const secondaryTech = nailTechs.find(t => t.id === selectedSecondaryNailTechId);
                     return (
                       <div>
-                        <p className="brand-eyebrow mb-1.5">Mani + Pedi Express</p>
+                        <p className="brand-eyebrow mb-1.5">Two-Tech VIP Express</p>
                         {serviceLabel && (
                           <p className="text-xs text-[#78716c] mb-1.5">{serviceLabel}</p>
                         )}

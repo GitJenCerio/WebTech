@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/Select';
 import { getRequiredSlotCountForService } from '@/lib/serviceSlotCount';
-import { mapServiceToStandardDisplay, CHOSEN_SERVICE_LABELS } from '@/lib/serviceLabels';
+import { mapServiceToStandardDisplay, CHOSEN_SERVICE_LABELS, getServiceTypeDisplayLabel } from '@/lib/serviceLabels';
 import { useNailTechs } from '@/lib/hooks/useNailTechs';
 import { formatTime12Hour } from '@/lib/utils';
 import { normalizeSlotTime } from '@/lib/constants/slots';
@@ -112,7 +112,7 @@ export default function ChangeServiceModal({
   const [chosenServices, setChosenServices] = useState<string[]>(currentChosenServices);
   const [error, setError] = useState<string | null>(null);
 
-  // ── Dual-tech state (Mani + Pedi Express) ─────────────────────
+  // ── Dual-tech state (Two-Tech VIP Express) ─────────────────────
   const [manicureTechId, setManicureTechId] = useState('');
   const [pedicureTechId, setPedicureTechId] = useState('');
   const [maniSlots, setManiSlots] = useState<Slot[]>([]);
@@ -411,7 +411,7 @@ export default function ChangeServiceModal({
               <SelectContent>
                 {SERVICE_TYPES.map((s) => (
                   <SelectItem key={s} value={s}>
-                    {s}
+                    {getServiceTypeDisplayLabel(s)}
                     {!isSimultaneous(s) && getRequiredSlotCountForService(s, selectedServiceLocation) > 1
                       ? ` (${getRequiredSlotCountForService(s, selectedServiceLocation)} slots)`
                       : ''}
@@ -474,7 +474,7 @@ export default function ChangeServiceModal({
                   ) : compatibleSlots.length === 0 ? (
                     <p className="text-sm text-amber-600 mt-1">
                       No {requiredSlots} consecutive available slots on this day. Use Reschedule and select{' '}
-                      <strong>{selectedServiceType}</strong> to pick another date.
+                      <strong>{getServiceTypeDisplayLabel(selectedServiceType)}</strong> to pick another date.
                     </p>
                   ) : (
                     <div className="flex flex-wrap gap-2 mt-2">

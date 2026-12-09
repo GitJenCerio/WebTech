@@ -18,6 +18,7 @@ import { Textarea } from '@/components/ui/Textarea';
 import { format } from 'date-fns';
 import { sortTimesChronologically, formatTime12Hour } from '@/lib/utils';
 import { getChosenServicesDisplay, getSlotServiceDisplay } from '@/lib/serviceLabels';
+import { TWO_TECH_VIP_EXPRESS_LABEL } from '@/lib/serviceLabels';
 import { getExpressSegmentLabels } from '@/lib/utils/pricing';
 import { isManiPediExpressDualFromParts } from '@/lib/utils/bookingInvoice';
 import { copyElementAsImage } from '@/lib/utils/copyElementImage';
@@ -36,7 +37,7 @@ function formatDateYyyyMmDd(dateStr: string): string {
 function getBookingDetailsServiceDisplay(service: string | undefined, secondaryNailTechName?: string): string {
   const resolvedService = getSlotServiceDisplay(service);
   if (secondaryNailTechName?.trim() && resolvedService === 'Manicure + Pedicure') {
-    return 'Mani+Pedi Express';
+    return TWO_TECH_VIP_EXPRESS_LABEL;
   }
   return getSlotServiceDisplay(service);
 }

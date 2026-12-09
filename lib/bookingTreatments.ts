@@ -125,7 +125,7 @@ export const BOOKING_PACKAGES: BookingPackageOption[] = [
     id: 'mani_pedi_simultaneous',
     kind: 'express',
     serviceType: 'mani_pedi_simultaneous',
-    label: 'Mani + Pedi Express',
+    label: 'Two-Tech VIP Express',
     description: 'Manicure and pedicure with 2 nail techs at the same time.',
     price: 3100,
     exactPrice: false,

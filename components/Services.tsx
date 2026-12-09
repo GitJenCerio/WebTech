@@ -50,10 +50,10 @@ const services = [
   },
   {
     refKey: 'service-6',
-    title: 'Mani + Pedi Express',
+    title: 'Two-Tech VIP Express',
     price: 'Additional PHP 300',
     description:
-      'Get your manicure and pedicure done at the same time with two nail techs for a faster appointment flow. Perfect for clients who want the complete Mani + Pedi experience in less time. This express option has an additional PHP 300 fee on top of your service total.',
+      'Get your manicure and pedicure done at the same time with two nail techs for a faster appointment flow. Perfect for clients who want the complete manicure and pedicure experience in less time. This express option has an additional PHP 300 fee on top of your service total.',
     image: '/images/service-8.jpg',
   },
   {
